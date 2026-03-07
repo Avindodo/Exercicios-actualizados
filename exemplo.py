@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 
-import os
+import subprocess
 import sys
 import time
 
 
 def limpar():
-    os.system("clear")
+    subprocess.run(["clear"])
 
 
 def pausa():
@@ -25,22 +25,27 @@ def menu():
         print("4- Listar Arquivos")
         print("5- Sair")
 
-        op = int(input("Escolha uma opcao: "))
+        try:
+            op = int(input("Escolha uma opcao: "))
+        except ValueError:
+            print("Digite um numero valido")
+            pausa()
+            continue
 
         if op == 1:
-            os.system("date")
+            subprocess.run(["date"])
             pausa()
 
         elif op == 2:
-            os.system("whoami")
+            subprocess.run(["whoami"])
             pausa()
 
         elif op == 3:
-            os.system("pwd")
+            subprocess.run(["pwd"])
             pausa()
 
         elif op == 4:
-            os.system("ls")
+            subprocess.run(["ls", "-1"])
             pausa()
 
         elif op == 5:
@@ -58,4 +63,5 @@ def main():
     menu()
 
 
-main()
+if __name__ == "__main__":
+    main()
